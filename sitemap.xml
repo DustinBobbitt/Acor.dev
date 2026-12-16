@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://acor.dev/</loc></url>
-  <url><loc>https://acor.dev/work/geometry-to-cnc.html</loc></url>
-  <url><loc>https://acor.dev/work/production-traceability.html</loc></url>
-  <url><loc>https://acor.dev/work/station-handoff.html</loc></url>
-  <url><loc>https://acor.dev/work/warehouse-floor.html</loc></url>
-  <url><loc>https://acor.dev/evidence/</loc></url>
-  <url><loc>https://acor.dev/archive/</loc></url>
-  <url><loc>https://acor.dev/demos/pipeline-explorer/</loc></url>
-  <url><loc>https://acor.dev/demos/request-receipt/</loc></url>
-  <url><loc>https://acor.dev/demos/station-handoff/</loc></url>
 </urlset>
