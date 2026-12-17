@@ -30,6 +30,7 @@ a{color:inherit}
 .mono{font-family:"IBM Plex Mono",monospace}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 @media(min-width:760px){.wrap{width:min(1240px,100% - 72px)}}
+@media(min-width:1400px){.wrap{width:min(1440px,100% - 112px)}}
 
 /* ambient background: faint blueprint grid + one cyan bloom, top only */
 .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -48,14 +49,35 @@ a{color:inherit}
 nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(6,10,19,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:18px;padding:13px 0}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.brand img{width:34px;height:34px;object-fit:contain}
+.brand .tile,.foot-brand .tile{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 20%,#16213a 0%,#0a0f1d 70%);border:1px solid rgba(120,170,255,.22);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4) inset,0 6px 22px -8px rgba(62,201,239,.55)}
+.brand .tile svg,.foot-brand .tile svg{width:28px;height:28px;overflow:visible}
+.brand .dev,.foot-brand .dev{background:linear-gradient(90deg,#45d8ff,#a879ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-links{display:none;margin-left:auto;gap:30px}
 @media(min-width:860px){.nav-links{display:flex}}
 .nav-links a{text-decoration:none;color:var(--mut);font-size:14.5px;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.active{color:var(--cyan-hi);border-bottom-color:var(--cyan)}
-.nav-badge{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-hi);border:1px solid rgba(62,198,236,.4);border-radius:999px;padding:7px 12px;white-space:nowrap}
-@media(min-width:860px){.nav-badge{margin-left:0}}
+.nav-badge{display:none;margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-hi);border:1px solid rgba(62,198,236,.4);border-radius:999px;padding:7px 12px;white-space:nowrap}
+@media(min-width:860px){.nav-badge{display:inline-block;margin-left:0}}
+/* phone menu: the same five links, plus the badge, behind one button */
+.menu-btn{margin-left:auto;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;padding:0}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.menu-btn span{position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;transition:transform .2s}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+nav.open .menu-btn span{background:transparent}
+nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+.menu{position:absolute;left:0;right:0;top:100%;background:rgba(6,10,19,.97);border-bottom:1px solid var(--line);
+  padding:6px 20px 20px;transform-origin:top;transform:scaleY(.96);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+nav.open .menu{opacity:1;transform:none;visibility:visible}
+.menu a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-size:18px;font-weight:600;padding:15px 2px;border-bottom:1px solid var(--line)}
+.menu a span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--cyan);font-weight:400}
+.menu .nav-badge{display:inline-block;margin:18px 0 0}
+@media(min-width:860px){.menu-btn,.menu{display:none}}
+@media (prefers-reduced-motion:reduce){.menu,.menu-btn span::before,.menu-btn span::after{transition:none}}
 
 /* HERO — live CNC background: the cut runs behind the whole stage */
 .hero{padding:148px 0 76px;position:relative;overflow:hidden;background:var(--bg)}
@@ -76,20 +98,36 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(6,10,19,.78);back
 @keyframes bitPulse{from{opacity:.5}to{opacity:1}}
 #heroSparks{position:absolute;inset:0;width:100%;height:100%}
 .hero-shade{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(6,10,19,.88) 0%,rgba(6,10,19,.6) 34%,rgba(6,10,19,.16) 62%,rgba(6,10,19,.32) 100%),
+  radial-gradient(42% 50% at 74% 44%,rgba(62,198,236,.15),transparent 70%),
+  linear-gradient(90deg,rgba(6,10,19,.93) 0%,rgba(6,10,19,.7) 34%,rgba(6,10,19,.2) 62%,rgba(6,10,19,.36) 100%),
   linear-gradient(180deg,rgba(6,10,19,.74) 0%,rgba(6,10,19,.05) 26%,rgba(6,10,19,.05) 52%,rgba(6,10,19,.9) 88%,var(--bg) 100%)}
 @media(max-width:760px){.hero-shade{background:
   linear-gradient(90deg,rgba(6,10,19,.85),rgba(6,10,19,.55)),
   linear-gradient(180deg,rgba(6,10,19,.78) 0%,rgba(6,10,19,.28) 38%,rgba(6,10,19,.34) 60%,rgba(6,10,19,.94) 90%,var(--bg) 100%)}}
+/* drifting blueprint grid + a slow scan of light over the stage */
+.hero-lines{position:absolute;inset:-56px 0 0 0;pointer-events:none;
+  background-image:linear-gradient(rgba(62,198,236,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(62,198,236,.11) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(55% 70% at 70% 45%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);
+          mask-image:radial-gradient(55% 70% at 70% 45%,#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);
+  animation:gridDrift 24s linear infinite}
+@keyframes gridDrift{to{transform:translateY(56px)}}
+.hero-scan{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(62,198,236,.06) 60%,rgba(62,198,236,.14) 98%,transparent);
+  animation:scan 9s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes scan{0%{transform:translateY(-110%)}100%{transform:translateY(380%)}}
 @media (prefers-reduced-motion:reduce){
   .hero-bg-media img{animation:none;transform:scale(1.04)}
   .hero-bit-glow{animation:none;opacity:.8}
+  .hero-lines{animation:none}
+  .hero-scan{display:none}
 }
 .hero-grid{display:grid;gap:52px;align-items:start}
-@media(min-width:1020px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:64px}}
+@media(min-width:1020px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}}
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin:0}
 h1{margin:22px 0 0;font-size:clamp(46px,7.2vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
 h1 .cy{color:var(--cyan)}
+@media(min-width:1020px){h1{font-size:clamp(56px,5.8vw,88px)}}
 .hero-sub{margin:28px 0 0;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#C7D2E4;max-width:560px}
 .callout{margin:30px 0 0;border-left:2px solid var(--cyan);padding:4px 0 4px 20px;color:var(--mut);font-size:15.5px;line-height:1.65;max-width:540px}
 .hero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:36px;text-decoration:none;font-weight:700;font-size:16px;color:var(--cyan-hi)}
@@ -107,8 +145,9 @@ h1 .cy{color:var(--cyan)}
 .hero-shot{box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(62,198,236,.06),0 0 90px -30px rgba(62,198,236,.35)}
 .hero-shot .crop{height:520px;overflow:hidden;position:relative}
 @media(max-width:640px){.hero-shot .crop{height:430px}}
+@media(min-width:1020px){.hero-shot .crop{height:clamp(520px,40vw,640px)}}
 .hero-shot .crop img{height:100%;object-fit:cover;object-position:top center}
-.hero-shot .crop::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,rgba(6,10,19,.55))}
+.hero-shot .crop::after{content:"";pointer-events:none;position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,rgba(6,10,19,.55))}
 
 /* entrance */
 .rise{opacity:0;transform:translateY(26px);animation:riseIn .8s cubic-bezier(.2,.8,.2,1) forwards}
@@ -120,9 +159,10 @@ h1 .cy{color:var(--cyan)}
 .flow{margin-top:76px;border-block:1px solid var(--line);padding:26px 18px 30px;background:rgba(6,10,19,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .flow-label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut2);margin:0 0 18px}
 .flow-track{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
-.flow-node{font-weight:700;font-size:clamp(15px,2vw,19px);letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.flow-node{color:inherit;text-decoration:none;transition:color .2s;font-weight:700;font-size:clamp(15px,2vw,19px);letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
 .flow-node .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#04121C;background:var(--cyan);border-radius:6px;padding:4px 7px;font-weight:600}
 .flow-arrow{color:var(--cyan);font-size:18px;line-height:1}
+a.flow-node:hover,a.flow-node:focus-visible{color:var(--cyan-hi)}
 
 /* story band */
 .story{background:var(--bg2);border-block:1px solid var(--line);padding:64px 0;margin-top:0}
@@ -144,9 +184,9 @@ h2{margin:18px 0 0;font-size:clamp(36px,5.4vw,60px);line-height:1.05;font-weight
 
 /* reveal on scroll */
 .reveal{opacity:1}
-.reveal.pre{opacity:0;transform:translateY(24px)}
-.reveal.in{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal.pre{opacity:1;transform:none}.reveal.in{transition:none}}
+.reveal.in{animation:revealIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes revealIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal.in{animation:none}}
 
 /* journey */
 .journey{display:grid;gap:16px;margin-top:52px}
@@ -162,7 +202,7 @@ h2{margin:18px 0 0;font-size:clamp(36px,5.4vw,60px);line-height:1.05;font-weight
 .jcard figure{margin:auto 22px 22px;padding-top:22px}
 .jcard figure .frame{border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .jcard figure img{width:100%;height:190px;object-fit:cover;object-position:top center}
-.jcard figcaption{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mut2);line-height:1.5}
+.jcard figcaption{min-height:3em;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mut2);line-height:1.5}
 
 /* smart batch stats */
 .stats{display:grid;gap:16px;margin-top:52px}
@@ -211,8 +251,18 @@ h2{margin:18px 0 0;font-size:clamp(36px,5.4vw,60px);line-height:1.05;font-weight
 footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52px}
 .foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .foot-brand{display:flex;align-items:center;gap:11px;color:var(--mut);font-size:14px}
-.foot-brand img{width:28px;height:28px;object-fit:contain}
+.foot-brand .tile{width:32px;height:32px;border-radius:9px}.foot-brand .tile svg{width:23px;height:23px}
 .foot-right{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;color:var(--mut2);text-transform:uppercase}
+/* screenshot viewer */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh;color:var(--ink)}
+dialog.lb::backdrop{background:rgba(2,4,9,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lb-inner{background:var(--panel);border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;max-height:94vh}
+.lb-top{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mut)}
+.lb-top button{margin-left:auto;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.lb-img{overflow:auto;background:#06090f}
+.lb-img img{width:100%;height:auto}
 </style>
 </head>
 <body id="top">
@@ -221,7 +271,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52p
 
 <nav aria-label="Main">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="rsc/img/revamp/acor-logo.png.b64" data-mime="image/png" alt="" />Acor.dev</a>
+    <a class="brand" href="#top" aria-label="Acor.dev home"><span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#acor-mark"/></svg></span><span>Acor<span class="dev">.dev</span></span></a>
     <div class="nav-links">
       <a href="#production" data-nav="production">Production</a>
       <a href="#applications" data-nav="applications">Applications</a>
@@ -229,6 +279,15 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52p
       <a href="#warehouse" data-nav="warehouse">Warehouse</a>
       <a href="#evidence" data-nav="evidence">Evidence</a>
     </div>
+    <span class="nav-badge">Prototype review build</span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
+  </div>
+  <div class="menu" id="site-menu">
+    <a href="#production">Production <span>01</span></a>
+    <a href="#applications">Applications <span>03</span></a>
+    <a href="#operations">Operations <span>04</span></a>
+    <a href="#warehouse">Warehouse <span>05</span></a>
+    <a href="#evidence">Evidence <span>06</span></a>
     <span class="nav-badge">Prototype review build</span>
   </div>
 </nav>
@@ -240,6 +299,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52p
     <div class="hero-bit-glow" id="heroBitGlow"></div>
     <canvas id="heroSparks"></canvas>
     <div class="hero-shade"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-scan"></div>
   </div>
   <div class="wrap">
     <div class="hero-grid">
@@ -260,10 +321,10 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52p
     <div class="flow reveal" aria-label="One connected production story">
       <p class="flow-label">One connected production story</p>
       <div class="flow-track">
-        <span class="flow-node"><span class="n">01</span>Manufacturing requirements</span><span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node"><span class="n">02</span>Machine-ready work</span><span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node"><span class="n">03</span>Station records</span><span class="flow-arrow" aria-hidden="true">→</span>
-        <span class="flow-node"><span class="n">04</span>Operational visibility</span>
+        <a class="flow-node" href="#production"><span class="n">01</span>Manufacturing requirements</a><span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#smart-batch"><span class="n">02</span>Machine-ready work</a><span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#applications"><span class="n">03</span>Station records</a><span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-node" href="#operations"><span class="n">04</span>Operational visibility</a>
       </div>
     </div>
   </div>
@@ -417,10 +478,44 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 52p
 
 <footer>
   <div class="wrap foot-in">
-    <div class="foot-brand"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="rsc/img/revamp/acor-logo.png.b64" data-mime="image/png" alt="" />Acor.dev · Prototype review build</div>
+    <div class="foot-brand"><span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#acor-mark"/></svg></span><span>Acor<span class="dev">.dev</span> · Prototype review build</span></div>
     <span class="foot-right">Not the public production homepage</span>
   </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-inner">
+    <div class="lb-top"><span id="lb-cap"></span><button type="button" id="lb-close">Close · Esc</button></div>
+    <div class="lb-img"><img id="lb-img" alt="" /></div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="acor-g" x1="6" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fe0ff"/><stop offset=".5" stop-color="#5b9dff"/><stop offset="1" stop-color="#b65cff"/>
+    </linearGradient>
+    <linearGradient id="acor-t" x1="14" y1="50" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fb8ff"/><stop offset="1" stop-color="#9fe7ff"/>
+    </linearGradient>
+    <radialGradient id="acor-floor" cx="32" cy="55" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="acor-mark">
+      <ellipse cx="31" cy="55" rx="24" ry="3.2" fill="url(#acor-floor)"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 51 L27 13 L52 51" stroke="url(#acor-g)" stroke-width="4.6"/>
+        <path d="M52 51 Q40 45 29 48" stroke="url(#acor-g)" stroke-width="4.6"/>
+        <path d="M16 49 L40 19 L44 15" stroke="url(#acor-t)" stroke-width="2.3"/>
+        <path d="M21.5 49 L44 21.5 L49 19.5" stroke="url(#acor-t)" stroke-width="2.3"/>
+        <path d="M27 47 L46.5 26 L51.5 26" stroke="url(#acor-t)" stroke-width="2.3"/>
+        <circle cx="46" cy="13.2" r="2.1" stroke="#a9e9ff" stroke-width="1.8"/>
+        <circle cx="51.2" cy="18.6" r="2.1" stroke="#a9e9ff" stroke-width="1.8"/>
+        <circle cx="53.8" cy="26" r="2.1" stroke="#a9e9ff" stroke-width="1.8"/>
+      </g>
+    </g>
+  </defs>
+</svg>
 
 <script>
 (function(){
@@ -436,14 +531,53 @@ function onScroll(){
 }
 document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
-/* reveal on scroll (progressive enhancement: content is visible without JS) */
+/* light entrance on scroll. Content is never hidden: blocks already on
+   screen at load stay put, the rest fade up just before they come into view. */
 if("IntersectionObserver" in window && !reduced){
-  var els = document.querySelectorAll(".reveal");
-  els.forEach(function(el){ el.classList.add("pre"); });
+  var t0 = performance.now();
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("pre"); e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, {threshold:.1});
-  els.forEach(function(el){ io.observe(el); });
+    var early = performance.now() - t0 < 250;
+    es.forEach(function(e){ if(e.isIntersecting){ if(!early) e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {rootMargin:"0px 0px 12% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+}
+
+/* phone menu */
+var navEl = document.querySelector("nav");
+var menuBtn = navEl && navEl.querySelector(".menu-btn");
+if(menuBtn){
+  function setMenu(open){ navEl.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  menuBtn.addEventListener("click", function(){ setMenu(!navEl.classList.contains("open")); });
+  navEl.querySelectorAll(".menu a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && navEl.classList.contains("open")){ setMenu(false); menuBtn.focus(); }
+  });
+}
+
+/* screenshot viewer: every application capture opens full size */
+var lb = document.getElementById("lb");
+if(lb && typeof lb.showModal === "function"){
+  var lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  function captionFor(img){
+    var fig = img.closest("figure, .acard");
+    var c = fig && fig.querySelector("figcaption, .meta b");
+    return c ? c.textContent.trim() : (img.alt || "");
+  }
+  function openLb(img){
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt || "";
+    lbCap.textContent = captionFor(img);
+    lb.showModal();
+  }
+  document.querySelectorAll(".crop img, .jcard .frame img").forEach(function(img){
+    img.classList.add("zoomable");
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Open full size: " + (img.alt || "screenshot"));
+    img.addEventListener("click", function(){ openLb(img); });
+    img.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openLb(img); } });
+  });
+  document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) lb.close(); });
 }
 
 /* Smart Batch count-up (figures are the site's own demonstration numbers) */
